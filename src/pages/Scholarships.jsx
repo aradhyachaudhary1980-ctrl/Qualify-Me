@@ -1,3 +1,4 @@
+// Srishti - assigned page
 import React, { useState, useMemo, useCallback } from 'react';
 import ScholarshipCard from '../components/ScholarshipCard.jsx';
 import { scholarships } from '../data/scholarships.js';
