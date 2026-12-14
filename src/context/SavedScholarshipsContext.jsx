@@ -2,24 +2,29 @@ import { createContext, useContext, useState, useEffect } from 'react';
 
 const SavedScholarshipsContext = createContext();
 
+const STORAGE_KEY = 'savedScholarships';
+
+function getSavedScholarships() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return stored ? JSON.parse(stored) : [];
+  } catch {
+    return [];
+  }
+}
+
 export function SavedScholarshipsProvider({ children }) {
-  const [savedIds, setSavedIds] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('savedScholarships')) || [];
-    } catch {
-      return [];
-    }
-  });
+  const [savedIds, setSavedIds] = useState(getSavedScholarships);
 
   useEffect(() => {
-    localStorage.setItem('savedScholarships', JSON.stringify(savedIds));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedIds));
   }, [savedIds]);
 
   const toggleSaved = (id) => {
-    setSavedIds((previousIds) =>
-      previousIds.includes(id)
-        ? previousIds.filter((savedId) => savedId !== id)
-        : [...previousIds, id]
+    setSavedIds((previous) =>
+      previous.includes(id)
+        ? previous.filter((savedId) => savedId !== id)
+        : [...previous, id]
     );
   };
 

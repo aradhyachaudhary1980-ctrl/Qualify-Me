@@ -61,7 +61,7 @@ export default function Admin() {
   };
 
   // Validate and submit form
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     setError('');
@@ -120,10 +120,10 @@ export default function Admin() {
 
     try {
       if (editingId !== null) {
-        updateScholarship(editingId, scholarshipData);
+        await updateScholarship(editingId, scholarshipData);
         setMessage('Scholarship updated successfully! ✨');
       } else {
-        addScholarship(scholarshipData);
+        await addScholarship(scholarshipData);
         setMessage('Scholarship added successfully! 🎉');
       }
 
@@ -157,7 +157,7 @@ export default function Admin() {
   };
 
   // Delete scholarship
-  const handleDelete = (id, name) => {
+  const handleDelete = async (id, name) => {
     const confirmed = window.confirm(
       `Are you sure you want to delete "${name}"?`
     );
@@ -165,7 +165,7 @@ export default function Admin() {
     if (!confirmed) return;
 
     try {
-      deleteScholarship(id);
+      await deleteScholarship(id);
 
       if (editingId === id) {
         closeModal();

@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-/**
- * LatestUpdates Component
- * Demonstrates Fetch API, async/await, Promise resolution, response.json(), useState, useEffect, and .map()
- */
+
 const LatestUpdates = () => {
   // 1. Store results and status in useState
   const [updates, setUpdates] = useState([]);
