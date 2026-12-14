@@ -1,6 +1,3 @@
-/* =================================
-   QUALIFYME - SOFT PEACH THEME
-================================= */
 
 :root {
   --primary: #e99a86;
@@ -22,7 +19,7 @@
   --radius: 14px;
 }
 
-/* GLOBAL */
+
 
 * {
   box-sizing: border-box;
@@ -386,3 +383,4 @@ footer a:hover,
     padding: 32px 15px;
   }
 }
+

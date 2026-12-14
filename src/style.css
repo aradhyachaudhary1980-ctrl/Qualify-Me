@@ -2511,4 +2511,3 @@ body {
   --shadow-pop-strong: 3px 4px 0 #704B43;
 }
 body { background-color: var(--bg); background-image: radial-gradient(var(--bg-dots) 1.2px, transparent 1.2px); }
-
